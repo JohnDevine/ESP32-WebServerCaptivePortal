@@ -5,7 +5,7 @@
   "keywords": ["esp32", "metrics", "monitoring", "telemetry", "system"],
   "repository": {
     "type": "git",
-    "url": "https://github.com/JohnDevine/ESP32-WeatherStation-Boat.git"
+    "url": "https://github.com/JohnDevine/ESP32-WebServerCaptivePortal.git"
   },
   "authors": [
     {

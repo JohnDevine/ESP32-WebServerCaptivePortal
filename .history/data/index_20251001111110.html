@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- ESP32 Web Server Captive Portal - Main Navigation -->
+<!-- Version: 1.0.0 -->
+<!-- Author: john.h.devine@gmail.com -->
+<!-- Date: 2025-10-01 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="john.h.devine@gmail.com">
+    <meta name="description" content="ESP32 Web Server Captive Portal Main Menu">
+    <title>ESP32 Web Server - Main Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+        
+        .menu-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .menu-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .menu-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .version-info {
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .menu-item {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ESP32 Web Server</h1>
+            <p class="subtitle">Captive Portal Control Panel</p>
+        </header>
+        
+        <main>
+            <div class="menu-grid">
+                <a href="about.html" class="menu-item" role="button" aria-label="About Page">
+                    <span class="menu-icon">ℹ️</span>
+                    <div class="menu-title">About</div>
+                    <div class="menu-description">Learn about this ESP32 web server and its capabilities</div>
+                </a>
+                
+                <a href="configuration.html" class="menu-item" role="button" aria-label="Configuration Page">
+                    <span class="menu-icon">⚙️</span>
+                    <div class="menu-title">Configuration</div>
+                    <div class="menu-description">Configure system settings, WiFi, and other parameters</div>
+                </a>
+                
+                <a href="restart.html" class="menu-item" role="button" aria-label="Restart Page">
+                    <span class="menu-icon">🔄</span>
+                    <div class="menu-title">Restart</div>
+                    <div class="menu-description">Restart the ESP32 system safely</div>
+                </a>
+                
+                <a href="systeminformation.html" class="menu-item" role="button" aria-label="System Information Page">
+                    <span class="menu-icon">📊</span>
+                    <div class="menu-title">System Information</div>
+                    <div class="menu-description">View system metrics, memory usage, and hardware details</div>
+                </a>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 John Devine. All rights reserved.</p>
+        <div class="version-info">
+            Version: 1.0.0 | Author: john.h.devine@gmail.com | Last Updated: October 1, 2025
+        </div>
+    </footer>
+</body>
+</html>

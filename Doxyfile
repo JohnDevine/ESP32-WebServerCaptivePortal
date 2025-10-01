@@ -2,8 +2,8 @@
 # Project related configuration options
 #---------------------------------------------------------------------------
 
-PROJECT_NAME           = "ESP32 Relay Project"
-PROJECT_BRIEF          = "Create a program to control a relay via WiFi"
+PROJECT_NAME           = "ESP32 WebServer Captive Portal Project"
+PROJECT_BRIEF          = "Use ESP to create a captive portal web server"
 OUTPUT_DIRECTORY       = Documents
 
 #--------------------------------------------------------------------------- 

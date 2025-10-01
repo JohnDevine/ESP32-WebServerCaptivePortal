@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- ESP32 Web Server Captive Portal - Restart Page -->
+<!-- Version: 1.0.0 -->
+<!-- Author: john.h.devine@gmail.com -->
+<!-- Date: 2025-10-01 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="john.h.devine@gmail.com">
+    <meta name="description" content="System Restart Control for ESP32 Web Server">
+    <title>Restart - ESP32 Web Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-bar a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .content h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .restart-icon {
+            font-size: 4em;
+            margin: 20px 0;
+            color: #667eea;
+        }
+        
+        .restart-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .restart-info h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .restart-info ul {
+            color: #6c757d;
+            margin-left: 20px;
+        }
+        
+        .restart-info li {
+            margin-bottom: 5px;
+        }
+        
+        .restart-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .restart-option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .restart-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .restart-option h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .restart-option p {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background-color: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #5a67d8;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .warning-message {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .system-status {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #155724;
+        }
+        
+        .countdown {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .version-info {
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .nav-bar a {
+                display: block;
+                margin: 5px 0;
+            }
+            
+            .restart-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>System Restart</h1>
+        </header>
+        
+        <nav class="nav-bar" role="navigation">
+            <a href="index.html" aria-label="Home">🏠 Home</a>
+            <a href="about.html" aria-label="About">ℹ️ About</a>
+            <a href="configuration.html" aria-label="Configuration">⚙️ Configuration</a>
+            <a href="systeminformation.html" aria-label="System Information">📊 System Info</a>
+        </nav>
+        
+        <main class="content">
+            <h2>Restart ESP32 System</h2>
+            
+            <div class="restart-icon">🔄</div>
+            
+            <div class="system-status">
+                <strong>System Status:</strong> Running normally | Uptime: 2 hours, 34 minutes
+            </div>
+            
+            <div class="restart-info">
+                <h3>Before Restarting:</h3>
+                <ul>
+                    <li>System will restart and return to normal operation</li>
+                    <li>You will need to press the boot button to enable the captive portal again</li>
+                </ul>
+            </div>
+            
+            <div class="restart-options">
+                <div class="restart-option">
+                    <h4>🔄 System Restart</h4>
+                    <p>Restart the ESP32 system. After restart, press the boot button to re-enable the captive portal.</p>
+                    <button class="btn" type="button" onclick="performRestart('soft')">Restart System</button>
+                </div>
+            </div>
+            
+            <div class="warning-message">
+                <strong>⚠️ Warning:</strong> Make sure all important operations are completed before restarting the system. The device will be temporarily unavailable during the restart process.
+            </div>
+            
+
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 John Devine. All rights reserved.</p>
+        <div class="version-info">
+            Version: 1.0.0 | Author: john.h.devine@gmail.com | Last Updated: October 1, 2025
+        </div>
+    </footer>
+    
+    <script>
+        let restartTimer = null;
+        let countdownInterval = null;
+        
+        function performRestart(type) {
+            const confirmMessages = {
+                'soft': 'Are you sure you want to perform a soft restart?',
+                'hard': 'Are you sure you want to perform a hard restart? This may cause data loss.',
+                'factory': 'Are you sure you want to factory reset? This will erase ALL settings and cannot be undone!'
+            };
+            
+            if (confirm(confirmMessages[type])) {
+                showRestartProgress(type);
+                
+                // Send POST request to ESP32 to perform restart
+                fetch('/restart', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ type: type })
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log(`${type} restart initiated successfully`);
+                        // The ESP32 will handle the restart and send a response page
+                    } else {
+                        alert('Failed to initiate restart. Please try again.');
+                        window.location.reload();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error communicating with device. Please try again.');
+                    window.location.reload();
+                });
+            }
+        }
+        
+        function scheduleRestart() {
+            const delay = parseInt(document.getElementById('delay-select').value);
+            if (confirm(`Schedule a restart in ${delay} seconds?`)) {
+                startCountdown(delay);
+            }
+        }
+        
+        function startCountdown(seconds) {
+            document.getElementById('countdown-container').style.display = 'block';
+            document.getElementById('countdown-timer').textContent = seconds;
+            
+            countdownInterval = setInterval(() => {
+                seconds--;
+                document.getElementById('countdown-timer').textContent = seconds;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    performRestart('soft');
+                }
+            }, 1000);
+        }
+        
+        function cancelRestart() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            document.getElementById('countdown-container').style.display = 'none';
+        }
+        
+        function showRestartProgress(type) {
+            document.querySelector('.content').innerHTML = `
+                <h2>Restarting System...</h2>
+                <div class="restart-icon">⏳</div>
+                <p>The system is restarting. Please wait...</p>
+                <div style="margin: 20px 0;">
+                    <div style="width: 100%; background-color: #f0f0f0; border-radius: 10px;">
+                        <div id="progress-bar" style="width: 0%; height: 20px; background-color: #667eea; border-radius: 10px; transition: width 0.5s;"></div>
+                    </div>
+                </div>
+                <p><em>This page will automatically refresh when the system is back online.</em></p>
+            `;
+            
+            // Simulate progress
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 10;
+                document.getElementById('progress-bar').style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>

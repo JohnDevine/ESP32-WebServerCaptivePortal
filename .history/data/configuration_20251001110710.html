@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!-- ESP32 Web Server Captive Portal - Configuration Page -->
+<!-- Version: 1.0.0 -->
+<!-- Author: john.h.devine@gmail.com -->
+<!-- Date: 2025-10-01 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="john.h.devine@gmail.com">
+    <meta name="description" content="Configuration Settings for ESP32 Web Server">
+    <title>Configuration - ESP32 Web Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-bar a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .config-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .config-section h3 {
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #5a67d8;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .warning-text {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .version-info {
+            margin-top: 10px;
+            font-size: 0.8em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .nav-bar a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Configuration</h1>
+        </header>
+        
+        <nav class="nav-bar" role="navigation">
+            <a href="index.html" aria-label="Home">🏠 Home</a>
+            <a href="about.html" aria-label="About">ℹ️ About</a>
+            <a href="restart.html" aria-label="Restart">🔄 Restart</a>
+            <a href="systeminformation.html" aria-label="System Information">📊 System Info</a>
+        </nav>
+        
+        <main class="content">
+            <h2>System Configuration</h2>
+            
+            <div class="config-section">
+                <h3>🌐 WiFi Settings</h3>
+                <div class="form-group">
+                    <label for="ssid">Network Name (SSID):</label>
+                    <input type="text" id="ssid" name="ssid" placeholder="Enter WiFi network name" maxlength="32">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter WiFi password" maxlength="64">
+                </div>
+                <div class="form-group">
+                    <label for="wifi-mode">WiFi Mode:</label>
+                    <select id="wifi-mode" name="wifi-mode">
+                        <option value="sta">Station (STA)</option>
+                        <option value="ap">Access Point (AP)</option>
+                        <option value="apsta">Station + Access Point</option>
+                    </select>
+                </div>
+                <button class="btn" type="button">Save WiFi Settings</button>
+            </div>
+            
+            <div class="config-section">
+                <h3>⚙️ System Settings</h3>
+                <div class="form-group">
+                    <label for="hostname">Device Hostname:</label>
+                    <input type="text" id="hostname" name="hostname" value="esp32-webserver" maxlength="32">
+                </div>
+                <div class="form-group">
+                    <label for="update-interval">Metrics Update Interval (seconds):</label>
+                    <input type="number" id="update-interval" name="update-interval" value="5" min="1" max="60">
+                </div>
+                <div class="form-group">
+                    <label for="log-level">Log Level:</label>
+                    <select id="log-level" name="log-level">
+                        <option value="0">None</option>
+                        <option value="1">Error</option>
+                        <option value="2">Warning</option>
+                        <option value="3" selected>Info</option>
+                        <option value="4">Debug</option>
+                        <option value="5">Verbose</option>
+                    </select>
+                </div>
+                <button class="btn" type="button">Save System Settings</button>
+            </div>
+            
+            <div class="config-section">
+                <h3>🔧 Advanced Settings</h3>
+                <div class="form-group">
+                    <label for="cpu-freq">CPU Frequency:</label>
+                    <select id="cpu-freq" name="cpu-freq">
+                        <option value="80">80 MHz</option>
+                        <option value="160">160 MHz</option>
+                        <option value="240" selected>240 MHz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="power-mode">Power Management:</label>
+                    <select id="power-mode" name="power-mode">
+                        <option value="none" selected>No Power Management</option>
+                        <option value="min">Minimum Modem Sleep</option>
+                        <option value="max">Maximum Modem Sleep</option>
+                    </select>
+                </div>
+                <button class="btn" type="button">Save Advanced Settings</button>
+                <p class="warning-text">⚠️ Advanced settings may affect system performance and stability.</p>
+            </div>
+            
+            <div class="config-section">
+                <h3>💾 System Management</h3>
+                <p>Reset all settings to factory defaults or backup current configuration.</p>
+                <button class="btn btn-secondary" type="button" style="margin-right: 10px;">Backup Configuration</button>
+                <button class="btn btn-secondary" type="button" style="margin-right: 10px;">Restore Configuration</button>
+                <button class="btn" type="button" style="background-color: #e74c3c;">Factory Reset</button>
+                <p class="warning-text">⚠️ Factory reset will erase all custom settings and restart the device.</p>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 John Devine. All rights reserved.</p>
+        <div class="version-info">
+            Version: 1.0.0 | Author: john.h.devine@gmail.com | Last Updated: October 1, 2025
+        </div>
+    </footer>
+</body>
+</html>
